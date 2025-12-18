@@ -1,3 +1,5 @@
+from typing import Any
+
 from pymongo.database import Database
 
 from shopify_etl_runner.core.logger import get_logger
@@ -18,7 +20,7 @@ def aggregate_inventory_values(db: Database, logger=None) -> int:
     try:
         InventoryValues_coll = db[INVENTORY_VALUES_COLLECTION]
         InventoryValues_coll.delete_many({})
-        aggregation_pipeline = [
+        aggregation_pipeline: list[dict[str, Any]] = [
             {"$match": {"Tracked": True, "AvailableQuantity": {"$gt": 0}}},
             {
                 "$group": {

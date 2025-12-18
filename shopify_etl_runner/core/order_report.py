@@ -1,4 +1,5 @@
 from datetime import datetime, timedelta
+from typing import Any
 
 import pytz
 from pymongo.database import Database
@@ -130,7 +131,7 @@ def generate_order_report(
             raise RuntimeError(error_msg) from e
 
         # Define aggregation pipeline
-        aggregation_pipeline = [
+        aggregation_pipeline: list[dict[str, Any]] = [
             {"$unwind": "$agreements"},
             {"$unwind": "$agreements.sales"},
             {

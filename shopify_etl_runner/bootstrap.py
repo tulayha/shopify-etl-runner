@@ -33,7 +33,7 @@ REQUIRED_CLIENT_COLLECTIONS = [
 
 def get_mongo_client(mongo_uri: str) -> MongoClient:
     try:
-        client = MongoClient(mongo_uri)
+        client: MongoClient = MongoClient(mongo_uri)
         client.admin.command("ping")
         return client
     except Exception as exc:  # pragma: no cover - connection errors are environment-specific
@@ -110,7 +110,7 @@ def build_admin_client_meta(args: argparse.Namespace) -> dict[str, Any]:
 
 def bootstrap(args: argparse.Namespace) -> int:
     validate_inputs(args)
-    client = get_mongo_client(args.mongo_uri)
+    client: MongoClient = get_mongo_client(args.mongo_uri)
     admin_db = client["AdminDB"]
     client_db = client[args.client_db]
 

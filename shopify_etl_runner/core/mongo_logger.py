@@ -44,7 +44,7 @@ class MongoPipelineLogger:
             logger.error(f"Failed to log pipeline start: {e}")
         return pipeline_id
 
-    def log_step_start(self, step: str, pipeline_id: str, client_db_name: str) -> (float, str):
+    def log_step_start(self, step: str, pipeline_id: str, client_db_name: str) -> tuple[float, str]:
         """Log the start of a pipeline step. Returns (step_start_time, step_log_id)."""
         import uuid
 

@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Any
 
 import pytz
 from dateutil.relativedelta import relativedelta
@@ -492,7 +493,7 @@ def generate_purchase_report(
 
         # Received pipeline - for items received in the current month
         # logger.info("Building received items pipeline")
-        received_pipeline = [
+        received_pipeline: list[dict[str, Any]] = [
             {"$match": {"received_at": {"$ne": None, "$gte": start_dt, "$lte": end_dt}}},
             {
                 "$group": {
@@ -561,7 +562,7 @@ def generate_purchase_report(
         # Use report_start_date as reference date for month offset calculations
         ref_dt = report_start_date
         end_date_expected = start_dt + relativedelta(months=13)
-        expected_pipeline = [
+        expected_pipeline: list[dict[str, Any]] = [
             {
                 "$match": {
                     "$or": [{"received_at": {"$eq": None}}, {"received_at": {"$gt": end_dt}}],

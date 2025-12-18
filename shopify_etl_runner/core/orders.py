@@ -162,7 +162,7 @@ def sync_orders(
     has_next_page = True
     first = 5
     BATCH_SIZE = 50
-    batch_orders = []
+    batch_orders: list[dict[str, Any]] = []
     batch_max_updated_at = None
 
     # Determine query based on parameters
@@ -270,7 +270,7 @@ def sync_orders(
                         )
                         or 0.0
                     )
-                    sale = {
+                    sale: dict[str, Any] = {
                         "actionType": sale_node.get("actionType", "") or "",
                         "lineType": sale_node.get("lineType", "") or "",
                         "quantity": sale_node.get("quantity", 0) or 0,
@@ -424,22 +424,13 @@ def sync_orders(
             # If batch is full, flush to DB
             if len(batch_orders) >= BATCH_SIZE:
                 try:
-                    bulk_ops = [
-                        {
-                            "filter": {"order_id": o["order_id"]},
-                            "update": {"$set": o},
-                            "upsert": True,
-                        }
+                    bulk_ops: list[UpdateOne] = [
+                        UpdateOne({"order_id": o["order_id"]}, {"$set": o}, upsert=True)
                         for o in batch_orders
                     ]
 
                     if bulk_ops:
-                        collection.bulk_write(
-                            [
-                                UpdateOne(op["filter"], op["update"], upsert=op["upsert"])
-                                for op in bulk_ops
-                            ]
-                        )
+                        collection.bulk_write(bulk_ops)
                         total_orders += len(batch_orders)
                         logger.info(f"Batch upserted {len(batch_orders)} orders")
 
@@ -471,14 +462,12 @@ def sync_orders(
     if batch_orders:
         try:
             bulk_ops = [
-                {"filter": {"order_id": o["order_id"]}, "update": {"$set": o}, "upsert": True}
+                UpdateOne({"order_id": o["order_id"]}, {"$set": o}, upsert=True)
                 for o in batch_orders
             ]
 
             if bulk_ops:
-                collection.bulk_write(
-                    [UpdateOne(op["filter"], op["update"], upsert=op["upsert"]) for op in bulk_ops]
-                )
+                collection.bulk_write(bulk_ops)
                 total_orders += len(batch_orders)
                 logger.info(f"Final batch upserted {len(batch_orders)} orders")
 

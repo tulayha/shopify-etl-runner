@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Any
 
 from pymongo import UpdateOne
 from pymongo.database import Database
@@ -85,7 +86,7 @@ def update_sale_orders_with_locations(
             raise RuntimeError(error_msg) from e
 
         # Aggregation pipeline to join fulfillments with SaleOrders
-        pipeline = []
+        pipeline: list[dict[str, Any]] = []
 
         # Add date filter if we have one
         if date_filter:
@@ -109,7 +110,7 @@ def update_sale_orders_with_locations(
         )
 
         # Process documents and build bulk operations
-        bulk_ops = []
+        bulk_ops: list[UpdateOne] = []
         max_updated_at: datetime | None = None
         processed_count = 0
 

@@ -14,7 +14,7 @@ def get_mongo_client(mongo_uri: str) -> MongoClient:
     Raises an exception if connection fails.
     """
     try:
-        client = MongoClient(mongo_uri)
+        client: MongoClient = MongoClient(mongo_uri)
         client.admin.command("ping")
         # logger.info(f"Connected to MongoDB at {mongo_uri}")
         return client

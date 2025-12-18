@@ -1,3 +1,5 @@
+from typing import Any, Iterable
+
 from pymongo.database import Database
 
 from shopify_etl_runner.core.logger import get_logger
@@ -76,7 +78,7 @@ def update_class_codes(db: Database, logger=None) -> dict[str, int]:
             raise ValueError(error_msg) from e
         # InventoryValues
         try:
-            inventory_values = db[INVENTORY_VALUES_COLLECTION].find(
+            inventory_values: Iterable[dict[str, Any]] = db[INVENTORY_VALUES_COLLECTION].find(
                 {}, {"ProductType": 1, "ClassCode": 1, "_id": 1}
             )
         except Exception as e:
@@ -97,7 +99,7 @@ def update_class_codes(db: Database, logger=None) -> dict[str, int]:
                     counts["InventoryValues"] += 1
         # SaleValues
         try:
-            sale_values = db[SALE_VALUES_COLLECTION].find(
+            sale_values: Iterable[dict[str, Any]] = db[SALE_VALUES_COLLECTION].find(
                 {}, {"productType": 1, "ClassCode": 1, "_id": 1}
             )
         except Exception as e:
@@ -118,7 +120,7 @@ def update_class_codes(db: Database, logger=None) -> dict[str, int]:
                     counts["SaleValues"] += 1
         # purchase_reports
         try:
-            purchase_reports = db[PURCHASE_REPORTS_COLLECTION].find(
+            purchase_reports: Iterable[dict[str, Any]] = db[PURCHASE_REPORTS_COLLECTION].find(
                 {}, {"ProductType": 1, "ClassCode": 1, "_id": 1}
             )
         except Exception as e:
