@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shopify-etl-runner"
+version = "0.1.0"
+description = "Pipeline runner for Shopify ETL flows (Mongo-backed, Shopify GraphQL/REST)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "openpyxl==3.1.5",
+  "pandas==2.2.2",
+  "pymongo==4.8.0",
+  "python-dateutil==2.9.0.post0",
+  "pytz==2024.2",
+  "requests==2.32.3",
+]
+keywords = ["shopify", "etl", "mongo", "pipeline", "reports"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: OS Independent",
+]
+
+[project.scripts]
+shopify-etl-runner = "shopify_etl_runner.runner:main"
+shopify-etl-bootstrap = "shopify_etl_runner.bootstrap:main"
+
+[project.optional-dependencies]
+dev = [
+  "black==24.10.0",
+  "ruff==0.7.1",
+  "mypy==1.11.2",
+  "pytest==8.3.3",
+  "pytest-mock==3.14.0",
+  "requests-mock==1.12.1",
+  "mongomock==4.1.2",
+]
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["shopify_etl_runner*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+preview = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+lint.select = ["E", "F", "I", "B", "UP"]
+lint.ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["shopify_etl_runner"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+namespace_packages = true
+explicit_package_bases = true
+show_error_codes = true
